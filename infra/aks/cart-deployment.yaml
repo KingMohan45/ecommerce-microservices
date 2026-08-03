@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-cart-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quarkus-cart-service
+  template:
+    metadata:
+      labels:
+        app: quarkus-cart-service
+    spec:
+      containers:
+        - name: quarkus-cart-service
+          image: quarkus-cart-service:latest
+          ports:
+            - containerPort: 8083
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quarkus-cart-service
+spec:
+  selector:
+    app: quarkus-cart-service
+  ports:
+    - port: 8083
+      targetPort: 8083
